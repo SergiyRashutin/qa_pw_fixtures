@@ -1,25 +1,17 @@
 import { test } from '../_fixtures/fixtures';
-import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 import { signUpUser } from '../../src/ui/actions/auth/signUpUser';
 import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
-import { ViewArticlePage } from '../../src/ui/pages/article/ViewArticlePage';
-import { EditArticlePage } from '../../src/ui/pages/article/EditArticlePage';
 
-let editArticlePage;
-let article;
-let viewArticlePage;
 
-test.beforeEach(async ({ page, user, logger }) => {
-  article = generateNewArticleData(logger, 1);
-  editArticlePage = new EditArticlePage(page);
-  viewArticlePage = new ViewArticlePage(page);
+
+test.beforeEach(async ({ page, user, articleWithOneTag }) => {
   await signUpUser(page, user);
-  await createNewArticle(page, article);
+  await createNewArticle(page, articleWithOneTag);
 });
 
 
 test('Remove an article tag for the existing article with tag', 
-  async ({ page }) => {
+  async ({ page, viewArticlePage, editArticlePage }) => {
   await viewArticlePage.clickEditArticleButton();
   await page.waitForURL(/\/editor\//);
   await editArticlePage.removeArticleTag();

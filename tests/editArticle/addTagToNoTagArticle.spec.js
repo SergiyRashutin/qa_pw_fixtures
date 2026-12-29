@@ -1,25 +1,16 @@
 import { test } from '../_fixtures/fixtures';
-import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 import { signUpUser } from '../../src/ui/actions/auth/signUpUser';
 import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
-import { ViewArticlePage } from '../../src/ui/pages/article/ViewArticlePage';
-import { EditArticlePage } from '../../src/ui/pages/article/EditArticlePage';
 
-let editArticlePage;
-let article;
-let viewArticlePage;
 
-test.beforeEach(async ({ page, user, logger }) => {
-  article = generateNewArticleData(logger);
-  editArticlePage = new EditArticlePage(page);
-  viewArticlePage = new ViewArticlePage(page);
+test.beforeEach(async ({ page, user, articleWithoutTags }) => {
   await signUpUser(page, user);
-  await createNewArticle(page, article);
+  await createNewArticle(page, articleWithoutTags);
 });
 
 
 test('Add the tag for the existing article without tags', 
-  async ({ page }) => {
+  async ({ page, editArticlePage, viewArticlePage }) => {
   await viewArticlePage.clickEditArticleButton();
   await page.waitForURL(/\/editor\//);
   await editArticlePage.fillTagsField(['newTag']);

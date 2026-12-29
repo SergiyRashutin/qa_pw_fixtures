@@ -1,26 +1,20 @@
 import { test } from '../_fixtures/fixtures';
-import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 import { signUpUser } from '../../src/ui/actions/auth/signUpUser';
 import { createNewArticle } from '../../src/ui/actions/article/createNewArticle';
-import { ViewArticlePage } from '../../src/ui/pages/article/ViewArticlePage';
-import { EditArticlePage } from '../../src/ui/pages/article/EditArticlePage';
 import { TITLE_CANNOT_BE_EMPTY } from '../../src/ui/constants/articleErrorMessages';
 
+test.beforeEach(async ({ page, user, articleWithoutTags }) => {
 
-let editArticlePage;
-let article;
-let viewArticlePage;
-
-test.beforeEach(async ({ page, user, logger }) => {
-  article = generateNewArticleData(logger);
-  editArticlePage = new EditArticlePage(page);
-  viewArticlePage = new ViewArticlePage(page);
   await signUpUser(page, user);
-  await createNewArticle(page, article);
+  await createNewArticle(page, articleWithoutTags);
 });
 
 
-test('Remove the article title for the existing article', async ({ page }) => {
+test('Remove the article title for the existing article', async ({
+   page,
+   viewArticlePage,
+  editArticlePage
+}) => {
   await viewArticlePage.clickEditArticleButton();
   await page.waitForURL(/\/editor\//);
   await editArticlePage.assertClearedTitleField(TITLE_CANNOT_BE_EMPTY);
