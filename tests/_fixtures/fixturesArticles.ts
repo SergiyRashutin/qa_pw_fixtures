@@ -4,15 +4,20 @@ import { ViewArticlePage } from '../../src/ui/pages/article/ViewArticlePage';
 import { EditArticlePage } from '../../src/ui/pages/article/EditArticlePage'; 
 import { generateNewArticleData } from '../../src/common/testData/generateNewArticleData';
 
-
+ type ArticlesWithDifferentTags = {
+    title: string,
+    description: string,
+    text: string,
+    tags: string[],
+  };
 
 export const test = base.extend<{ 
-  createArticlePage;
-  viewArticlePage;
-  editArticlePage;
-  articleWithoutTags;
-  articleWithOneTag;
-  articleWithTwoTags;
+  createArticlePage: CreateArticlePage;
+  viewArticlePage: ViewArticlePage;
+  editArticlePage: EditArticlePage;
+  articleWithoutTags: ArticlesWithDifferentTags;
+  articleWithOneTag: ArticlesWithDifferentTags;
+  articleWithTwoTags: ArticlesWithDifferentTags;
  }>({
   createArticlePage: async ({ page }, use) => {
     const createArticlePage = new CreateArticlePage(page);
